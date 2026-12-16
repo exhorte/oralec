@@ -103,8 +103,8 @@ export function Header() {
               aria-label={`Appeler le ${site.phoneDisplay}`}
               className="group flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors hover:text-primary"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <PhoneIcon weight="duotone" className="size-[1.1rem]" aria-hidden />
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-foreground ring-1 ring-inset ring-border transition-colors group-hover:bg-foreground group-hover:text-background">
+                <PhoneIcon weight="regular" className="size-[1.1rem]" aria-hidden />
               </span>
               <span className="hidden leading-tight whitespace-nowrap xl:block">
                 <span className="block text-[0.7rem] text-subtil">Appelez-nous</span>
@@ -166,7 +166,7 @@ export function Header() {
                 <div className="grid grid-cols-2 gap-3">
                   <Button asChild variant="outline" size="lg">
                     <a href={telUrl()}>
-                      <PhoneIcon weight="duotone" aria-hidden />
+                      <PhoneIcon weight="regular" aria-hidden />
                       Appeler
                     </a>
                   </Button>

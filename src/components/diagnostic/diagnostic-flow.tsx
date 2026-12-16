@@ -130,8 +130,8 @@ export function DiagnosticFlow() {
                   )}
                 >
                   {d.icon && (
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-white to-bleu-clair text-primary ring-1 ring-inset ring-primary/10">
-                      <d.icon weight="duotone" className="size-6" aria-hidden />
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-white text-foreground ring-1 ring-inset ring-border">
+                      <d.icon weight="regular" className="size-6" aria-hidden />
                     </span>
                   )}
                   <span>
@@ -276,7 +276,7 @@ export function DiagnosticFlow() {
               {etape3Ok ? (
                 <Button asChild variant="outline" size="lg" className="w-full">
                   <a href={mailtoHref}>
-                    <EnvelopeSimpleIcon weight="duotone" data-icon="inline-start" aria-hidden />
+                    <EnvelopeSimpleIcon weight="regular" data-icon="inline-start" aria-hidden />
                     Envoyer par e-mail
                   </a>
                 </Button>
@@ -289,7 +289,7 @@ export function DiagnosticFlow() {
                   onClick={signalerIncomplet}
                   className="w-full cursor-not-allowed text-subtil"
                 >
-                  <EnvelopeSimpleIcon weight="duotone" data-icon="inline-start" aria-hidden />
+                  <EnvelopeSimpleIcon weight="regular" data-icon="inline-start" aria-hidden />
                   Envoyer par e-mail
                 </Button>
               )}

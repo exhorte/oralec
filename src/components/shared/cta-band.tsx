@@ -78,7 +78,7 @@ export function CtaBand({
             <p className="mt-6 text-sm text-white/65">
               Ou appelez le{" "}
               <a href={telUrl()} className="tnum inline-flex items-center gap-1.5 font-semibold text-white underline-offset-4 hover:underline">
-                <PhoneIcon weight="duotone" className="size-4" aria-hidden />
+                <PhoneIcon weight="regular" className="size-4" aria-hidden />
                 {site.phoneDisplay}
               </a>
             </p>

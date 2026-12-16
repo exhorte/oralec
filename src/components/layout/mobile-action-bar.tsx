@@ -25,7 +25,7 @@ export function MobileActionBar() {
       >
         <div className="grid grid-cols-3 divide-x divide-border overflow-hidden rounded-2xl bg-white shadow-float ring-1 ring-foreground/8">
           <a href={telUrl()} className={action}>
-            <PhoneIcon weight="duotone" className="size-5 text-primary" aria-hidden />
+            <PhoneIcon weight="regular" className="size-5 text-foreground" aria-hidden />
             <span className={libelle}>Appeler</span>
           </a>
 
@@ -39,7 +39,7 @@ export function MobileActionBar() {
             className={action}
             aria-label={`Appeler la ligne d'urgence ${site.phoneUrgenceDisplay}`}
           >
-            <SirenIcon weight="duotone" className="size-5 text-primary" aria-hidden />
+            <SirenIcon weight="regular" className="size-5 text-foreground" aria-hidden />
             <span className={libelle}>Urgence</span>
           </a>
         </div>

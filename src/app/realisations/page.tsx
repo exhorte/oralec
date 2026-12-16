@@ -73,8 +73,8 @@ export default function RealisationsPage() {
            qu'une page qui dit simplement où elle en est. */
         <Section>
           <Card className="mx-auto max-w-2xl items-center gap-0 px-8 py-12 text-center shadow-card sm:px-12">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-secondary text-primary">
-              <CameraIcon weight="duotone" className="size-7" aria-hidden />
+            <span className="flex size-14 items-center justify-center rounded-2xl bg-muted text-foreground ring-1 ring-inset ring-border">
+              <CameraIcon weight="regular" className="size-7" aria-hidden />
             </span>
             <h2 className="mt-6 text-2xl">Cette page se remplit chantier après chantier.</h2>
             <p className="mt-4 text-muted-foreground">

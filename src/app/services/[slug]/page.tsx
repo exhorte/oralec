@@ -124,8 +124,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <ul className="divide-y divide-border">
                   {service.signesDAlerte.map((signe) => (
                     <li key={signe} className="flex items-start gap-4 px-6 py-4">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-                        <WarningIcon weight="duotone" className="size-4" aria-hidden />
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-foreground ring-1 ring-inset ring-border">
+                        <WarningIcon weight="regular" className="size-4" aria-hidden />
                       </span>
                       <span className="pt-0.5 text-[0.95rem] text-muted-foreground">{signe}</span>
                     </li>

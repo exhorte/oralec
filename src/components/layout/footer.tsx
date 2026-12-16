@@ -15,25 +15,32 @@ import { zonesLocales } from "@/content/zones";
 import { realisationsVisibles } from "@/content/realisations";
 import { telUrl, whatsappUrl } from "@/lib/whatsapp";
 
-const lienClasse = "text-white/75 transition-colors hover:text-white";
+const lienClasse = "text-subtil transition-colors hover:text-foreground";
+const titreClasse = "text-xs font-semibold tracking-wide text-foreground uppercase";
+const iconeClasse = "size-[1.1rem] shrink-0 text-foreground";
 
+/**
+ * Pied de page — fond blanc, séparé du contenu par un filet.
+ * Marque et coordonnées à gauche, colonnes de liens à droite, barre légale
+ * en bas. Icônes au trait, en noir : rien ne détourne l'œil des liens.
+ */
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="border-t border-border bg-white text-foreground">
       <Container>
         <div className="grid gap-12 py-16 md:grid-cols-12 md:gap-8 lg:py-20">
           {/* Marque et coordonnées */}
           <div className="md:col-span-4">
-            <Logo tone="blanc" withDescriptor />
-            <p className="mt-5 max-w-xs text-sm text-white/75">
+            <Logo tone="bleu" withDescriptor />
+            <p className="mt-5 max-w-xs text-sm text-subtil">
               {site.tagline} Installation, maintenance et dépannage en électricité, en
               climatisation et en plomberie, à Dakar et dans tout le Sénégal.
             </p>
 
             <ul className="mt-7 space-y-3 text-sm">
               <li>
-                <a href={telUrl()} className="inline-flex items-center gap-3 text-white hover:text-white/80">
-                  <PhoneIcon weight="duotone" className="size-[1.1rem] text-white/60" aria-hidden />
+                <a href={telUrl()} className="inline-flex items-center gap-3 font-medium hover:underline">
+                  <PhoneIcon className={iconeClasse} aria-hidden />
                   <span className="tnum">{site.phoneDisplay}</span>
                 </a>
               </li>
@@ -42,20 +49,20 @@ export function Footer() {
                   href={whatsappUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-white hover:text-white/80"
+                  className="inline-flex items-center gap-3 font-medium hover:underline"
                 >
-                  <WhatsappLogoIcon weight="fill" className="size-[1.1rem] text-whatsapp" aria-hidden />
+                  <WhatsappLogoIcon className={iconeClasse} aria-hidden />
                   WhatsApp
                 </a>
               </li>
               <li>
-                <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 text-white hover:text-white/80">
-                  <EnvelopeSimpleIcon weight="duotone" className="size-[1.1rem] text-white/60" aria-hidden />
+                <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 font-medium hover:underline">
+                  <EnvelopeSimpleIcon className={iconeClasse} aria-hidden />
                   {site.email}
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-white/75">
-                <MapPinIcon weight="duotone" className="mt-0.5 size-[1.1rem] shrink-0 text-white/60" aria-hidden />
+              <li className="flex items-start gap-3 text-subtil">
+                <MapPinIcon className={`mt-0.5 ${iconeClasse}`} aria-hidden />
                 <span>
                   {site.address.street}, {site.address.city}, {site.address.countryName}
                 </span>
@@ -65,7 +72,7 @@ export function Footer() {
 
           {/* Services */}
           <div className="md:col-span-2">
-            <h2 className="font-heading text-sm font-semibold tracking-normal text-white">Services</h2>
+            <h2 className={titreClasse}>Services</h2>
             <ul className="mt-5 space-y-3 text-sm">
               {services.map((s) => (
                 <li key={s.slug}>
@@ -84,7 +91,7 @@ export function Footer() {
 
           {/* Entreprise */}
           <div className="md:col-span-2">
-            <h2 className="font-heading text-sm font-semibold tracking-normal text-white">Entreprise</h2>
+            <h2 className={titreClasse}>Entreprise</h2>
             <ul className="mt-5 space-y-3 text-sm">
               <li>
                 <Link href="/professionnels" className={lienClasse}>
@@ -123,28 +130,23 @@ export function Footer() {
 
           {/* Zones et horaires */}
           <div className="md:col-span-4">
-            <h2 className="font-heading text-sm font-semibold tracking-normal text-white">
-              Zones d&apos;intervention
-            </h2>
-            <ul className="mt-5 flex flex-wrap gap-2 text-sm">
+            <h2 className={titreClasse}>Zones d&apos;intervention</h2>
+            <ul className="mt-5 space-y-3 text-sm">
               {zonesLocales.map((z) => (
                 <li key={z.slug}>
-                  <Link
-                    href={`/${z.slug}`}
-                    className="inline-flex rounded-full border border-white/20 px-3 py-1 text-white/75 transition-colors hover:border-white/40 hover:text-white"
-                  >
-                    {z.service} · {z.ville}
+                  <Link href={`/${z.slug}`} className={lienClasse}>
+                    {z.service} à {z.ville}
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-8 flex items-start gap-3 rounded-xl bg-white/[0.07] p-4 text-sm ring-1 ring-inset ring-white/15">
-              <ClockIcon weight="duotone" className="mt-0.5 size-5 shrink-0 text-white/60" aria-hidden />
-              <div className="text-white/75">
+            <div className="mt-8 flex items-start gap-3 rounded-lg border border-border p-4 text-sm">
+              <ClockIcon className={`mt-0.5 ${iconeClasse}`} aria-hidden />
+              <div className="text-subtil">
                 <p>{site.hours.semaine}</p>
                 <p>{site.hours.samedi}</p>
-                <p className="mt-1 font-semibold text-white">{site.hours.urgence}</p>
+                <p className="mt-1 font-semibold text-foreground">{site.hours.urgence}</p>
               </div>
             </div>
           </div>
@@ -153,15 +155,15 @@ export function Footer() {
         {/* Bloc de légitimité — élément de conversion, pas mention légale.
             Un prestataire technique qui affiche son NINEA et son RC lève
             la première objection du marché. */}
-        <div className="flex flex-col gap-4 border-t border-white/15 py-7 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-border py-7 text-sm text-subtil sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-x-5 gap-y-1">
             <span>
-              © {new Date().getFullYear()} {site.legalName}
+              © {new Date().getFullYear()} {site.legalName}. Tous droits réservés.
             </span>
             <span className="tnum">NINEA {site.legal.ninea}</span>
             <span className="tnum">RC {site.legal.rc}</span>
           </div>
-          <Link href="/mentions-legales" className="transition-colors hover:text-white">
+          <Link href="/mentions-legales" className="transition-colors hover:text-foreground">
             Mentions légales
           </Link>
         </div>

@@ -89,7 +89,7 @@ export default function ContactPage() {
 
             <Card className="gap-0 px-6 py-6 shadow-card">
               <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
-                <ClockIcon weight="duotone" className="size-4 text-primary" aria-hidden />
+                <ClockIcon weight="regular" className="size-4 text-foreground" aria-hidden />
                 Horaires
               </p>
               <Horaires />

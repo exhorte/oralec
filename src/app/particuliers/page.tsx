@@ -164,7 +164,7 @@ export default function ParticuliersPage() {
             />
             <Card className="mt-8 flex-row items-center gap-4 bg-primary px-5 py-5 text-primary-foreground ring-0">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
-                <SirenIcon weight="duotone" className="size-6" aria-hidden />
+                <SirenIcon weight="regular" className="size-6" aria-hidden />
               </span>
               <span>
                 <span className="block text-sm text-white/70">Urgence en cours&nbsp;?</span>
@@ -180,7 +180,7 @@ export default function ParticuliersPage() {
               {gestesUrgence.map((g) => (
                 <Card key={g.situation} className="gap-0 px-6 py-6 shadow-card">
                   <div className="flex items-start gap-3">
-                    <ShieldWarningIcon weight="duotone" className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                    <ShieldWarningIcon weight="regular" className="mt-0.5 size-5 shrink-0 text-foreground" aria-hidden />
                     <h3 className="text-base font-bold">{g.situation}</h3>
                   </div>
                   <ol className="mt-4 space-y-2.5 text-sm text-muted-foreground">

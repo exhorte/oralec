@@ -50,8 +50,8 @@ export function APropos() {
 
             {/* Encart : la preuve concrète, pas un slogan */}
             <div className="absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-float ring-1 ring-black/5 sm:left-10">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                <FileTextIcon weight="duotone" className="size-6" aria-hidden />
+              <span className="flex size-11 items-center justify-center rounded-xl bg-foreground text-background">
+                <FileTextIcon weight="regular" className="size-6" aria-hidden />
               </span>
               <span className="leading-tight">
                 <span className="block font-heading font-bold text-foreground">{aPropos.encart.titre}</span>

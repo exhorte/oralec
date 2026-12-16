@@ -9,15 +9,12 @@ const tailles = {
 };
 
 const tons = {
-  /* Sur fond blanc : léger dégradé bleu, liseré intérieur et ombre portée
-     teintée — la tuile prend du relief, comme un bouton physique. */
-  clair:
-    "bg-linear-to-br from-white to-bleu-clair text-primary ring-1 ring-inset ring-primary/10 shadow-[inset_0_1px_0_rgb(255_255_255),0_10px_18px_-10px_rgb(22_35_193/0.35)]",
+  /* Sur fond clair : tuile blanche, liseré gris, icône noire. Neutre. */
+  clair: "bg-white text-foreground ring-1 ring-inset ring-border",
   /* Sur bandeau bleu */
   sombre: "bg-white/10 text-white ring-1 ring-inset ring-white/15",
-  /* Aplat bleu, pour les points d'entrée forts */
-  plein:
-    "bg-primary text-primary-foreground shadow-[0_10px_20px_-10px_rgb(22_35_193/0.6)]",
+  /* Aplat noir, icône blanche, pour les points d'entrée forts */
+  plein: "bg-foreground text-background",
 };
 
 /** Icône posée dans une tuile — l'unité visuelle des cartes du site. */

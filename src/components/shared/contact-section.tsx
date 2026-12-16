@@ -11,7 +11,7 @@ import { Horaires } from "./horaires";
 
 /**
  * Section contact — reprend le dernier bloc de la maquette : coordonnées à
- * gauche, carte bleue « Envoyez-nous un message » à droite.
+ * gauche, formulaire de demande sur carte blanche à droite.
  */
 export function ContactSection({ tone = "blanc" }: { tone?: "blanc" | "doux" }) {
   const canaux: { icon: IconName; label: string; valeur: string; href?: string; externe?: boolean }[] = [
@@ -65,7 +65,7 @@ export function ContactSection({ tone = "blanc" }: { tone?: "blanc" | "doux" }) 
 
           <div className="mt-10 rounded-xl bg-card p-5 shadow-card ring-1 ring-foreground/8">
             <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
-              <ClockIcon weight="duotone" className="size-4 text-primary" aria-hidden />
+              <ClockIcon weight="regular" className="size-4 text-foreground" aria-hidden />
               Horaires
             </p>
             <Horaires />
@@ -73,16 +73,17 @@ export function ContactSection({ tone = "blanc" }: { tone?: "blanc" | "doux" }) 
         </div>
 
         <div className="lg:col-span-7">
-          <Card className="relative gap-0 overflow-hidden bg-primary py-0 text-primary-foreground shadow-band ring-0">
-            <CardHeader className="relative px-6 pt-8 sm:px-10 sm:pt-10">
-              <CardTitle className="text-2xl font-bold sm:text-[1.7rem]">
-                Envoyez-nous un message
+          <Card className="gap-0 py-0 shadow-card ring-1 ring-border">
+            <CardHeader className="border-b border-border px-6 pt-7 pb-6 sm:px-10 sm:pt-9">
+              <CardTitle className="text-xl font-bold sm:text-2xl">
+                Demande de devis ou d&apos;intervention
               </CardTitle>
-              <CardDescription className="text-base text-white/70">
-                Trois champs, et votre demande part sur WhatsApp, déjà rédigée.
+              <CardDescription className="text-sm text-subtil sm:text-base">
+                Remplissez le formulaire : votre demande part sur WhatsApp ou par e-mail,
+                déjà rédigée. Nous vous rappelons pour confirmer le créneau.
               </CardDescription>
             </CardHeader>
-            <CardContent className="relative px-6 pt-8 pb-8 sm:px-10 sm:pb-10">
+            <CardContent className="px-6 pt-7 pb-7 sm:px-10 sm:pb-9">
               <ContactForm />
             </CardContent>
           </Card>

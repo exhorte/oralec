@@ -52,18 +52,22 @@ export function whatsappContactMessage(input: {
   nom: string;
   telephone: string;
   service: string;
+  email?: string;
+  profil?: string;
+  zone?: string;
   message?: string;
 }): string {
   const lignes = [
     `Bonjour ${site.name}, je suis ${input.nom.trim()}.`,
     "",
-    `• Demande : ${input.service}`,
-    `• Téléphone : ${input.telephone.trim()}`,
+    `• Demande : ${input.service}`,
   ];
 
-  if (input.message?.trim()) {
-    lignes.push(`• Message : ${input.message.trim()}`);
-  }
+  if (input.profil) lignes.push(`• Profil : ${input.profil}`);
+  if (input.zone) lignes.push(`• Zone : ${input.zone}`);
+  lignes.push(`• Téléphone : ${input.telephone.trim()}`);
+  if (input.email?.trim()) lignes.push(`• E-mail : ${input.email.trim()}`);
+  if (input.message?.trim()) lignes.push(`• Message : ${input.message.trim()}`);
 
   lignes.push("", "Merci de me recontacter.");
   return lignes.join("\n");

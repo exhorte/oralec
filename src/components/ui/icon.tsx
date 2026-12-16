@@ -56,11 +56,11 @@ import type { IconName } from "@/content/types";
 import { AirConditionerIcon } from "./air-conditioner-icon";
 
 /**
- * Icônes du site — Phosphor, graisse « duotone » par défaut.
+ * Icônes du site — Phosphor, graisse « regular » par défaut.
  *
- * Phosphor a été retenu (et déclaré comme bibliothèque d'icônes de shadcn/ui
- * dans components.json) pour sa graisse duotone : un aplat translucide sous
- * le trait donne du volume à l'icône, plus « réel » qu'un simple contour.
+ * Trait simple, sans aplat ni couleur propre : l'icône prend la couleur du
+ * texte qui l'entoure (noir sur fond clair, blanc sur bandeau bleu). Sobre et
+ * lisible, dans l'esprit d'une signalétique technique.
  *
  * Import depuis `@phosphor-icons/react/ssr` : ces composants n'utilisent pas
  * de contexte React, ils sont donc rendus côté serveur sans envoyer un octet
@@ -123,7 +123,7 @@ const icones: Record<IconName, ComponentType<IconProps>> = {
 
 export function Icon({
   name,
-  weight = "duotone",
+  weight = "regular",
   ...props
 }: IconProps & { name: IconName }) {
   const Composant = icones[name];

@@ -88,8 +88,8 @@ export default async function ZonePage({ params }: { params: Promise<{ zone: str
             <p className="text-lg text-muted-foreground">{zone.contexte}</p>
 
             <Card className="mt-8 flex-row items-start gap-4 px-6 py-5 shadow-card">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <ClockIcon weight="duotone" className="size-5" aria-hidden />
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-foreground text-background">
+                <ClockIcon weight="regular" className="size-5" aria-hidden />
               </span>
               <span>
                 <span className="block font-semibold text-foreground">Délai d&apos;intervention</span>
@@ -113,7 +113,7 @@ export default async function ZonePage({ params }: { params: Promise<{ zone: str
               key={q}
               className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-foreground shadow-card ring-1 ring-foreground/8"
             >
-              <MapPinIcon weight="fill" className="size-4 text-primary" aria-hidden />
+              <MapPinIcon weight="fill" className="size-4 text-foreground" aria-hidden />
               {q}
             </li>
           ))}
@@ -160,8 +160,8 @@ export default async function ZonePage({ params }: { params: Promise<{ zone: str
               <ul className="divide-y divide-border">
                 {service.signesDAlerte.map((signe) => (
                   <li key={signe} className="flex items-start gap-4 px-6 py-4">
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-                      <WarningIcon weight="duotone" className="size-4" aria-hidden />
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-foreground ring-1 ring-inset ring-border">
+                      <WarningIcon weight="regular" className="size-4" aria-hidden />
                     </span>
                     <span className="pt-0.5 text-[0.95rem] text-muted-foreground">{signe}</span>
                   </li>
@@ -187,7 +187,7 @@ export default async function ZonePage({ params }: { params: Promise<{ zone: str
                   className="group flex items-center justify-between gap-3 rounded-xl bg-white px-5 py-4 text-sm font-semibold text-foreground shadow-card ring-1 ring-foreground/8 transition-colors hover:text-primary"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <MapPinIcon weight="duotone" className="size-4 text-primary" aria-hidden />
+                    <MapPinIcon weight="regular" className="size-4 text-foreground" aria-hidden />
                     {z.service} à {z.ville}
                   </span>
                   <ArrowRightIcon weight="bold" className="size-4 text-primary/60 transition-transform group-hover:translate-x-0.5" aria-hidden />
